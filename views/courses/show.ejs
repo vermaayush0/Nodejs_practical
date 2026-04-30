@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+
+<div class="course-details-container">
+    <div class="course-details-card">
+        <img src="<%= course.image %>" alt="<%= course.courseName %>" class="course-details-image">
+        <div class="course-info">
+            <h2><%= course.courseName %></h2>
+            <p class="price"><strong>Price:</strong> $<%= course.price %></p>
+            <p><strong>Duration:</strong> <%= course.duration %></p>
+            <p><strong>Start Date:</strong> <%= course.courseStartDate.toDateString() %></p>
+            
+            <div class="course-actions mt-20">
+                <a href="/courses/<%= course._id %>/edit" class="btn btn-warning">Edit Course</a>
+                <form action="/courses/<%= course._id %>?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this course?');">Delete Course</button>
+                </form>
+                <a href="/courses" class="btn btn-secondary">Back to Courses</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

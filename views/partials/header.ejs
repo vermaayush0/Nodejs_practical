@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Exam Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="/courses">Course Manager</a>
+        </div>
+        <nav class="nav-links">
+            <% if (currentUser) { %>
+                <span class="user-greeting">Welcome, <%= currentUser.name %></span>
+                <a href="/courses">Courses</a>
+                <a href="/course/new">Add Course</a>
+                <a href="/logout" class="btn-logout">Logout</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </nav>
+    </header>
+    <main class="container">

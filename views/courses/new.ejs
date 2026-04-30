@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="form-container">
+    <h2>Create New Course</h2>
+    <form action="/courses" method="POST" class="course-form">
+        <div class="form-group">
+            <label for="courseName">Course Name</label>
+            <input type="text" id="courseName" name="courseName" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="image">Image URL</label>
+            <input type="url" id="image" name="image" required>
+        </div>
+        <div class="form-group">
+            <label for="duration">Duration (e.g., 3 Months)</label>
+            <input type="text" id="duration" name="duration" required>
+        </div>
+        <div class="form-group">
+            <label for="courseStartDate">Course Start Date</label>
+            <input type="date" id="courseStartDate" name="courseStartDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Course</button>
+        <a href="/courses" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>
